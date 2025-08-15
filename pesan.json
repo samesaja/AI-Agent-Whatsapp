@@ -1,0 +1,160 @@
+{ 
+	"pesans":
+		[
+			{
+				"id"    : 1,
+				"kode"  : 0,
+				"pesan" : "*Halo WInDu!*\nSilakan pilih layanan yang kamu butuhkan:\n\n1. Paspor\n2. Surat Perjalanan Laksana Paspor (SPLP)\n3. Legalisasi/ Surat Keterangan\n4. Lapor Diri\n5. Visa turis (single visit) dan non turis (single visit)\n6. Info KJRI\n\nJangan lupa untuk buat janji temu sebelum kamu datang ke KJRI ya. Buat janji temu di sini:\nwww.kjridubai.id\n",
+				"parent": 0,
+				"childs": 1
+			},
+			{
+				"id"    : 2,
+				"kode"  : 1,
+				"pesan" : "1. Perpanjang Baru\n2. Paspor Rusak\n3. Paspor Hilang\n0. Menu Utama\n",
+				"parent": 1,
+				"childs": 1
+			},
+			{
+				"id"    : 3,
+				"kode"  : 2,
+				"pesan" : "PERSYARATAN SPLP\n\nA. PMI RESMI (ADA SPONSOR)\n\n1.Paspor asli dan copy paspor\n2. Fotokopi Emirates ID (depan belakang)\n3. Fotokopi Emirates ID / Paspor Sponsor\n4. Cancel Visa\n5. Foto 2 lembar (background putih)\n6. Biaya 25 (Dua Puluh Lima) Dirham\n\nPMI TIDAK RESMI (KABURAN)\n1. Surat keterangan hilang paspor dari kepolisian UAE\n2. Fotokopi paspor sebelumnya\n3. Fotokopi Emirates Id (opsional)\n4. Foto 2 lembar (background putih)\n5. Biaya 25 (Dua Puluh Lima) Dirham\n\nSURAT KETERANGAN KIRIM BARANG KARGO\n\nSurat dari perusahaan kargo\n- Fotokopi Paspor, Emirates ID / Visa\n- Packing List",
+				"parent": 1,
+				"childs": 0
+			},
+			{
+				"id"    : 4,
+				"kode"  : 3,
+				"pesan" : "1. Akta Lahir\n2. Akta Nikah\n3. Akta Cerai\n4. Ijazah\n5. Surat Pindah Sekolah\n6. Surat Izin Mengemudi (SIM)\n7. Surat dari Perusahaan\n8. Surat Kuasa\n0. Menu Utama",
+				"parent": 1,
+				"childs": 0
+			},
+			{
+				"id"    : 5,
+				"kode"  : 4,
+				"pesan" : "MEMBUAT NOMOR REGISTRASI WNI DI KJRI DUBAI UNTUK SEMUA PENGAJUAN DOKUMEN\n\n- BUKA LINK WWW.KJRIDUBAI.ORG\n- KLIK LAYANAN KONSULER \n- PILIH DAFTAR DIRI\n- ISI FORMULIR DENGAN BAIK DAN LENGKAP \n- KLIK TANDA 'I'M NOT A ROBOT'\n- KLIK KIRIM DATA DIRI \n- AKAN MUNCUL NAMA DAN NOMOR REGISTRASI HARAP DI SCREENSHOOT ATAU DI FOTO. \n\nCATATAN: BAGI WNI YANG SUDAH PERNAH DATANG KE KJRI DUBAI DAN PERNAH MENGAJUKAN LAYANAN MAKA TIDAK PERLU LAGI UNTUK MEMBUAT NOMOR REGISTRASI.",
+				"parent": 1,
+				"childs": 0
+			},
+			{
+				"id"    : 6,
+				"kode"  : 5,
+				"pesan" : "1. Visa turis/ non turis (single entry) \n0. Menu Utama\n",
+				"parent": 1,
+				"childs": 1
+			},
+			{
+				"id"    : 7,
+				"kode"  : 6,
+				"pesan" : "1. Alamat dan Kontak KJRI Dubai\n2. Jam Kerja KJRI Dubai\n3. Daftar Pejabat KJRI Dubai\n0. Menu Utama",
+				"parent": 1,
+				"childs": 1
+			},
+			{
+				"id"    : 8,
+				"kode"  : 1,
+				"pesan" : "Persyaratan layanan paspor bagi pekerja formal: \n\n- Membuat janji temu pada halaman: www.kjridubai.id\n- Paspor asli beserta salinannya\n- Salinan residence visa, kartu Emirates ID yang masih berlaku\n- Salinan Kartu Tanda Penduduk (KTP)/ Kartu Keluarga (KK)/Akta Kelahiran/Ijazah\n- NOC/surat keterangan bekerja/kontrak kerja dari perusahaan\n- Apabila pindah kerja: fotokopi cancellation visa dan offer letter yang ditandatangani ke dua belah pihak\n- Biaya AED 100 (tunai)\n- Pemohon harus datang untuk biometrik\n- Berpakaian rapi/kemeja dan berkerah (selain warna putih)\n\nPersyaratan layanan paspor bagi pekerja domestik:\n\n- Membuat janji temu pada halaman: www.kjridubai.id\n- Paspor asli beserta salinannya\n- Salinan residence visa, kartu Emirates ID yang masih berlaku\n- Salinan Kartu Tanda Penduduk (KTP)/ Kartu Keluarga (KK)/Akta Kelahiran/Ijazah\n- Salinan kartu Emirates ID / Paspor Majikan \n- Surat keterangan bekerja/kontrak kerja dari Kementerian Tenaga Kerja UAE (Mohre).\n- Apabila pindah kerja: fotokopi cancellation visa dan offer letter yang ditandatangani ke dua belah pihak\n- Biaya AED 100 (tunai)\n- Pemohon harus datang untuk biometrik\n- Berpakaian rapi/kemeja dan berkerah (selain warna putih)\n\nPersyaratan Layanan Paspor Baru (Anak Baru Lahir)\n\nMembuat janji temu pada halaman: www.kjridubai.id\n- Akta lahir yang diterbitkan dan dilegalisasi oleh MOFAIC UAE beserta salinannya\n- Salinan paspor, residence visa, kartu Emirates ID (orang tua) yang masih berlaku\n- Salinan akta nikah orang tua yang sudah dilegalisir oleh MOFAIC UAE\n- Salinan Kartu Tanda Penduduk (KTP)/ Kartu Keluarga (KK) orang tua\n- Biaya AED 100 (tunai)\n- Pemohon harus datang untuk biometric\n- Untuk anak pemegang kewarganegaraan ganda : NOC dari orang tua non-WNI yang menyatakan bahwa tidak ada keberatan bagi anak untuk memiliki kewarganegaraan Indonesia\n- Pernyataan dari orang tua WNI diatas materai Rp.10.000,- yang ditandatangani di hadapan petugas KJRI\n- SalinanEmiratesID anak (apabila ada)\n- Salinan paspor asing anak (apabila ada)",
+				"parent": 2,
+				"childs": 0
+			},
+			{
+				"id"    : 9,
+				"kode"  : 2,
+				"pesan" : "Persyaratan Layanan Paspor Rusak:\n\nMembuat janji temu pada halaman: www.kjridubai.id\n- Paspor lama beserta salinannya\n- Salinan Emirates ID / Visa izin tinggal yang masih berlaku\n- Salinan Kartu Tanda Penduduk (KTP)/ Kartu Keluarga (KK)\n- Surat keterangan bekerja/kontrak kerja dari Perusahaan/ Kementerian Tenaga Kerja UAE (Mohre).\n- Salinan kartu Emirates ID / Paspor Majikan (Khusus Pekerja Domestik)\n- Biaya AED 230 (tunai)\n- Pemohon harus datang untuk biometrik\n- Berpakaian rapi/kemeja dan berkerah (selain warna putih).",
+				"parent": 2,
+				"childs": 0
+			},
+			{
+				"id"    : 10,
+				"kode"  : 3,
+				"pesan" : "Persyaratan Layanan Paspor Hilang:\n\nMembuat janji temu pada halaman: www.kjridubai.id\n\n- Salinan paspor lama (jika ada) atau data diri keimigrasian/tafasil iqomah\n- Salinan residence visa, kartu Emirates ID yang masih berlaku\n- Salinan paspor dan kartu Emirates ID (majikan/sponsor)\n- Salinan Kartu Tanda Penduduk (KTP)/ Kartu Keluarga (KK)\n- Sertifikat kehilangan paspor dari kantor polisi setempat dengan masa berlaku 1 (satu) bulan dari tanggal terbit\n- Kontrak kerja dari Imigrasi/MOHRE (berbahasa Inggris)\n- Biaya AED 360 (tunai)\n- Pemohon harus datang untuk biometrik\n- Berpakaian rapi/kemeja dan berkerah (selain warna putih)",
+				"parent": 2,
+				"childs": 0
+			},
+			{
+				"id"    : 11,
+				"kode"  : 1,
+				"pesan" : "Persyaratan pembuatan Surat Keterangan Kelahiran adalah sebagai berikut: \n\n- Akta Kelahiran anak, asli dan salinannya\n- Foto anak 4 (empat) lembar berwarna putih dan 4 (empat) lembar berwarna merah ukuran 4×6 cm.\n- Salinan paspor ayah dan ibu dari anak dan Visa Izin Tinggal (Residence Visa) yang masih berlaku.\n- Akta nikah orangtua, asli dan salinannya yang telah di legalisasi oleh Kementerian Luar Negeri Persatuan Emirat Arab (PEA).\n- NOC dari pihak suami atau istri untuk memiliki Kewarganegaraan Indonesia.\n- Mengisi formulir pendaftaran surat keterangan di KJRI Dubai",
+				"parent": 4,
+				"childs": 0
+			},
+			{
+				"id"    : 12,
+				"kode"  : 2,
+				"pesan" : "Persyaratan dokumen untuk pengurusannya adalah sebagai berikut:\n\n- Akta Nikah asli yang dikeluarkan oleh Dubai Court atau Pengadilan di Wilayah Emirat Utara, dan telah di legalisasi oleh Kementerian Luar Negeri Persatuan Emirat Arab (PEA), untuk pengajuan dan akan di kembalikan.\n- Salinan Akta Nikah asli yang dikeluarkan oleh Dubai Court atau Pengadilan di Wilayah Emirat Utara, dan sudah di legalisasi oleh Kementerian Luar Negeri Persatuan Emirat Arab (PEA).\n- Salinan paspor masing-masing suami dan isteri, dan Visa Izin Tinggal (Residence Visa) yang masih berlaku.\n- Mengisi formulir pendaftaran surat keterangan di KJRI Dubai.",
+				"parent": 4,
+				"childs": 0
+			},
+			{
+				"id"    : 13,
+				"kode"  : 3,
+				"pesan" : "Surat Keterangan Perceraian adalah bukti pencatatan perceraian WNI di Dubai dan Emirat Utara yang diterbitkan oleh KJRI Dubai. Persyaratan dokumen untuk pengurusannya adalah sebagai berikut:\n\n- Salinan Akta Perceraian yang diterbitkan oleh Dubai Court dan Emirat Utara dan telah di legalisasi oleh Kementerian Luar Negeri Persatuan Emirat Arab (PEA).\n- Salinan Akta Perkawinan.\n- Salinan Paspor pemohon dan Visa Izin Tinggal (Residence Visa).\n- Mengisi formulir pendaftaran surat keterangan di KJRI Dubai.",
+				"parent": 4,
+				"childs": 0
+			},
+			{
+				"id"    : 14,
+				"kode"  : 4,
+				"pesan" : "Surat Keterangan Perceraian adalah bukti pencatatan perceraian WNI di Dubai dan Emirat Utara yang diterbitkan oleh KJRI Dubai. Persyaratan dokumen untuk pengurusannya adalah sebagai berikut:\n\n- Salinan Akta Perceraian yang diterbitkan oleh Dubai Court dan Emirat Utara dan telah di legalisasi oleh Kementerian Luar Negeri Persatuan Emirat Arab (PEA).\n- Salinan Akta Perkawinan.\n- Salinan Paspor pemohon dan Visa Izin Tinggal (Residence Visa).\n- Mengisi formulir pendaftaran surat keterangan di KJRI Dubai.",
+				"parent": 4,
+				"childs": 0
+			},
+			{
+				"id"    : 15,
+				"kode"  : 5,
+				"pesan" : "Surat Keterangan Pindah Sekloah",
+				"parent": 4,
+				"childs": 0
+			},
+			{
+				"id"    : 16,
+				"kode"  : 6,
+				"pesan" : "Persyaratan pembuatan Surat Keterangan Terjemahan SIM Indonesia tersebut adalah sebagai berikut: \n\n- SIM Asli Indonesia yang masih berlaku (Untuk proses pengajuan dan akan dikembalikan ketika pengambilan).\n- Salinan SIM Indonesia yang masih berlaku.\n- Salinan Paspor asli dan Visa Izin Tinggal (Residence Visa) yang masih berlaku.\n- Mengisi formulir pendaftaran surat keterangan di KJRI Dubai.\n- Membayar biaya penerbitan Surat Keterangan Terjemahan SIM Indonesia sebesar AED. 75.",
+				"parent": 4,
+				"childs": 0
+			},
+			{
+				"id"    : 17,
+				"kode"  : 7,
+				"pesan" : "Surat dari Perusahaan",
+				"parent": 4,
+				"childs": 0
+			},
+			{
+				"id"    : 18,
+				"kode"  : 8,
+				"pesan" : "Surat Kuasa",
+				"parent": 4,
+				"childs": 0
+			},
+			{
+				"id"    : 19,
+				"kode"  : 1,
+				"pesan" : "Single Visit Visa Requirements:\n\n- Original and copy of valid passport (at least 6 months) when entrance to Indonesia\n- Copy of Residence Visa, Emirates ID\n- No Objection Certificate (NOC) from Employer / Sponsor.\n- Flight Ticket and Hotel Reservation.\n- Last 3 Months Bank Statement with Minimum balance of US$ 2000 or AED 8000,-\n- 2 Photograph (White Background)\n- Visa Fees  with Cash Only: AED 385 for tourist and AED 510 for non-Tourism\n- Official Invitation for Non Tourism Visa Applicant.\n- Health Protocol Statement and Financial Statement\n\n\nالمتطلبات لتطبيق التأشيرة:\n1. جواز السفر الأصلي ونسخة من جواز السفر (6 أشهر على الأقل) عند الدخول إلى إندونيسيا\n2. نسخة من تأشيرة الإقامة الإماراتية و / أو الهوية الإماراتية\n3. شهادة عدم ممانعة من صاحب العمل / الكفيل.\n4. تذكرة الطيران وحجز الفندق.\n5. كشف حساب بنكي لآخر 3 أشهر بحد أدنى 2000 دولار أمريكي أو 8000 درهم إماراتي ، -\n8. 2 صورة فوتوغرافية (خلفية بيضاء)\n9. رسوم التأشيرة (نقدًا فقط) 510 درهم إماراتي (لغير السياحة) و 385 درهم إماراتي (للسياحة)\n10. دعوة رسمية لغير طالب التأشيرة السياحية\n11. بيانات بروتوكول الصحة وبيانات المالية ",
+				"parent": 6,
+				"childs": 0
+			},
+			{
+				"id"    : 20,
+				"kode"  : 1,
+				"pesan" : "Al Hudaiba, Community 322, Villa No. 1, Bur Dubai, Dubai, Persatuan Emirat Arab\n04 398 5666\ndubai.kjri@kemlu.go.id",
+				"parent": 7,
+				"childs": 0
+			},
+			{
+				"id"    : 21,
+				"kode"  : 2,
+				"pesan" : "*Jam Kerja KJRI Dubai*:\n\nHari Senin – Hari Kamis\nPukul 09:00 – 17:00\n\nHari Jumat\nPukul 09:00 - 15:00\n\n*Jam Pelayanan KJRI Dubai*:\n\nHari Senin – Hari Kamis\n\n*Pengajuan Dokumen:*\nPukul 09:00 – 12:30\n\n*Pengambilan Dokumen*:\nPukul 15:00 – 16:00\n\nHari Jumat\nPengambilan Dokumen:\n09:00 -12:00",
+				"parent": 7,
+				"childs": 0
+			},
+			{
+				"id"    : 22,
+				"kode"  : 3,
+				"pesan" : "*Daftar Pejabat KJRI Dubai*\n\n*K. Candra Negara* sebagai Konsul Jenderal Republik Indonesia\n*R. Kusuma Pradopo sebagai* Kepala Kanselesai / Pelaksana Fungsi Penerangan, Sosial dan Budaya\n*Wicaksono Boediman* sebagai Pelaksana Fungsi Ekonomi I \n*Ahmad Saleh Kusnowibowo* sebagai Pelaksana Fungsi Ekonomi II \n*Lisa Kurnia* sebagai Pelaksana Fungsi Protokol dan Konsuler I \n*Imad Yousry* sebagai Pelaksana Fungsi Protokol dan Konsuler II \n*Tia Andriani* sebagai Komunikasi \n*Jum’ati* sebagai BPKRT \n*Jaya Basuki* sebagai Staf Administrasi",
+				"parent": 7,
+				"childs": 0
+			}
+		]
+}
+

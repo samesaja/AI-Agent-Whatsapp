@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WhatsApp QR Login</title>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.4.4/build/qrcode.min.js"></script>
+</head>
+<body>
+    <div id="status"></div>
+    <canvas id="qrcode"></canvas>
+    <button onclick="restartWhatsApp()">Restart Connection</button>
+
+    <script>
+        function checkStatus() {
+            fetch('/whatsapp-status')
+                .then(res => res.json())
+                .then(data => {
+                    const statusDiv = document.getElementById('status');
+                    statusDiv.textContent = data.connected ? 'Connected' : 'Waiting for scan...';
+
+                    if (data.qr && !data.connected) {
+                        QRCode.toCanvas(document.getElementById('qrcode'), data.qr, function (error) {
+                            if (error) console.error(error);
+                        });
+                    }
+                });
+        }
+
+        function restartWhatsApp() {
+            fetch('/restart-whatsapp', { method: 'POST' })
+                .then(res => res.json())
+                .then(data => {
+                    console.log(data.message);
+                    checkStatus();
+                });
+        }
+
+        // Check status every 5 seconds
+        setInterval(checkStatus, 5000);
+        checkStatus(); // Initial check
+    </script>
+</body>
+</html>
