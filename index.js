@@ -6,6 +6,34 @@ import * as fs from 'fs';
 const app = express();
 const PORT = process.env.PORT || 8080;
 
+
+const OLLAMA_URL = 'http://localhost:11434/api/generate';
+const OLLAMA_MODEL = 'mistral'; 
+
+
+const meetingGroups = {
+    dolanan_ai: {
+        name: 'Grup Dolanan AI',
+        apiUrl: ' '
+    },
+    carakan: {
+        name: 'Tim Carakan',
+        apiUrl: ' '
+    },
+    pt_dki: {
+        name: 'Tim Core PT DKI',
+        apiUrl: ' '
+    },
+    ai_driven: {
+        name: 'Grup AI Driven',
+        apiUrl: ' '
+    },
+    self: {
+        name: 'Diri Sendiri',
+        apiUrl: null 
+    }
+};
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
@@ -27,6 +55,37 @@ app.get('/get-qr-code', (req, res) => {
         qr: lastQR
     });
 });
+
+async function askOllama(userPrompt) {
+    const toolList = Object.keys(meetingGroups).map(key => `"${key}"`).join(', ');
+
+    const systemPrompt = `Anda adalah asisten cerdas yang tugasnya adalah memahami permintaan pengguna dan memilih tindakan yang tepat.
+    Anda harus memilih salah satu dari alat berikut: ${toolList}, atau "general_conversation".
+    Prioritaskan untuk memilih alat meeting jika permintaan pengguna terkait dengan membuat rapat.
+    Balas HANYA dengan objek JSON yang berisi "tool_choice" dan "original_request".
+
+    Contoh:
+    Pengguna: "buatkan saya meeting dengan tim carakan"
+    JSON: {"tool_choice": "carakan", "original_request": "buatkan saya meeting dengan tim carakan"}
+    
+    Pengguna: "siapa kamu?"
+    JSON: {"tool_choice": "general_conversation", "original_request": "siapa kamu?"}`;
+
+    try {
+        console.log(`Menganalisis permintaan pengguna: "${userPrompt}"`);
+        const response = await axios.post(OLLAMA_URL, {
+            model: OLLAMA_MODEL,
+            prompt: `${systemPrompt}\n\nPengguna: "${userPrompt}"\nJSON: `,
+            stream: false,
+            format: 'json' 
+        });
+      
+        return JSON.parse(response.data.response);
+    } catch (error) {
+        console.error('Error saat menghubungi atau mem-parsing respons Ollama:', error.message);
+        return { tool_choice: 'error', original_request: userPrompt };
+    }
+}
 
 async function startWhatsApp() {
     const { state, saveCreds } = await useMultiFileAuthState('auth_info_baileys');
@@ -65,10 +124,8 @@ async function startWhatsApp() {
     
     sock.ev.on('messages.upsert', async ({ messages }) => {
         const message = messages[0];
-        if (!message.message) return;
+        if (!message.message || message.key.fromMe) return;
         
-        if (message.key.fromMe) return;
-
         const messageType = Object.keys(message.message)[0];
         const chatId = message.key.remoteJid;
         const messageId = message.key.id;
@@ -84,96 +141,51 @@ async function startWhatsApp() {
             console.log(`Pesan diterima: ${text}`);
             sentMessages.add(messageId);
 
-            const cleanText = text.toLowerCase().trim();
-            let requestId = Date.now().toString();
-            let targetNumbersDolanan = [];
-            let targetNumbersCarakan = [];
-            let targetNumbersDKI = [];
-            let targetNumbersAIDriven = [];
+            await sock.sendPresenceUpdate('composing', chatId);
 
-            if (cleanText.includes("buatkan saya meeting hari ini")) {
-                targetNumbersDolanan.push(chatId);
-                pendingMeetings.set(requestId, { chatId, targetNumbersDolanan, requestId });
-                console.log(`Chat ID disimpan untuk diri sendiri: ${chatId}`);
-            } else if (cleanText.includes("buatkan saya meeting dengan grup dolanan ai")) {
-                try {
-                    const dolananResponse = await axios.get(' ');
-                    console.log('Response dari API Dolanan AI:', dolananResponse.data);
-                    targetNumbersDolanan = dolananResponse.data.map(entry => entry.nomor);
-                    pendingMeetings.set(requestId, { chatId, targetNumbersDolanan, requestId });
-                    console.log(`Chat ID disimpan untuk grup dolanan AI: ${chatId}`);
-                } catch (error) {
-                    console.error('Error mengambil nomor dari API Dolanan AI:', error.message);
-                    await sock.sendMessage(chatId, { text: 'Maaf, terjadi kesalahan dalam mengambil nomor grup Dolanan AI.' });
-                    return;
-                }
-            } else if (cleanText.includes("buatkan saya meeting dengan tim carakan")) {
-                try {
-                    const carakanResponse = await axios.get('');
-                    console.log('Response dari API Carakan:', carakanResponse.data);
-                    targetNumbersCarakan = carakanResponse.data.map(entry => entry.nomor);
-                    pendingMeetings.set(requestId, { chatId, targetNumbersCarakan, requestId });
-                    console.log(`Chat ID disimpan untuk grup carakan: ${chatId}`);
-                } catch (error) {
-                    console.error('Error mengambil nomor dari API Carakan:', error.message);
-                    await sock.sendMessage(chatId, { text: 'Maaf, terjadi kesalahan dalam mengambil nomor grup Carakan.' });
-                    return;
-                }
-            } else if (cleanText.includes("buatkan saya meeting dengan tim core pt dki")) {
-                try {
-                    const dkiResponse = await axios.get(' ');
-                    console.log('Response dari API PT DKI:', dkiResponse.data);
-                    targetNumbersDKI = dkiResponse.data.map(entry => entry.Nomor);
-                    pendingMeetings.set(requestId, { chatId, targetNumbersDKI, requestId });
-                    console.log(`Chat ID disimpan untuk grup PT DKI: ${chatId}`);
-                } catch (error) {
-                    console.error('Error mengambil nomor dari API PT DKI:', error.message);
-                    await sock.sendMessage(chatId, { text: 'Maaf, terjadi kesalahan dalam mengambil nomor grup PT DKI.' });
-                    return;
-                }
-            } else if (cleanText.includes("buatkan saya meeting dengan grup ai driven")) {
-                try {
-                    const aiDrivenResponse = await axios.get('');
-                    console.log('Response dari API AI Driven:', aiDrivenResponse.data);
-                    targetNumbersAIDriven = aiDrivenResponse.data.map(entry => entry.nomor);
-                    pendingMeetings.set(requestId, { chatId, targetNumbersAIDriven, requestId });
-                    console.log(`Chat ID disimpan untuk grup AI Driven: ${chatId}`);
-                } catch (error) {
-                    console.error('Error mengambil nomor dari API AI Driven:', error.message);
-                    await sock.sendMessage(chatId, { text: 'Maaf, terjadi kesalahan dalam mengambil nomor grup AI Driven.' });
-                    return;
-                }
-            } else {
-                console.log('Kondisi tidak cocok');
-                await sock.sendMessage(chatId, { text: 'baboe tidak dapat membantumu dengan itu , apakah ada hal lain yang dapat baboe carik bantu ?' });
-                return;
-            }
+            const ollamaChoice = await askOllama(text);
+            const { tool_choice, original_request } = ollamaChoice;
+            console.log(`Ollama memilih alat: ${tool_choice}`);
 
-            const webhookUrl = ' ';
+            const selectedGroup = meetingGroups[tool_choice];
 
-            const payload = {
-                requestId: requestId,
-                chatId: chatId,
-                message: text,
-            };
+            if (selectedGroup) { 
+                const requestId = Date.now().toString();
+                let targetNumbers = [];
 
-            try {
-                const response = await axios.post(webhookUrl, payload);
-                console.log('Response dari n8n:', response.data);
-                
-            } catch (error) {
-                console.error('Error mengirim pesan ke n8n atau mengirim pesan WhatsApp:', error.message);
-                await sock.sendMessage(chatId, { text: 'maaf ada sedikit kendala , baboe akan segera mengatasinya...' });
-                const keys = Array.from(pendingMeetings.keys());
-                for (const key of keys) {
-                    if (key === requestId) {
-                        pendingMeetings.delete(key);
-                        break;
+                if (tool_choice === 'self') {
+                    targetNumbers.push(chatId);
+                    pendingMeetings.set(requestId, { chatId, targetNumbers, requestId });
+                } else {
+                    try {
+                        const apiResponse = await axios.get(selectedGroup.apiUrl);
+                        targetNumbers = apiResponse.data.map(entry => entry.nomor || entry.Nomor);
+                        pendingMeetings.set(requestId, { chatId, targetNumbers, requestId });
+                    } catch (error) {
+                        console.error(`Error mengambil nomor dari API ${selectedGroup.name}:`, error.message);
+                        await sock.sendMessage(chatId, { text: `Maaf, terjadi kesalahan dalam mengambil nomor grup ${selectedGroup.name}.` });
+                        return;
                     }
                 }
+                
+                const webhookUrl = ' '; 
+                const payload = { requestId, chatId, message: original_request };
+                try {
+                    await axios.post(webhookUrl, payload);
+                    console.log('Permintaan meeting berhasil dikirim ke webhook.');
+                } catch (error) {
+                    console.error('Error mengirim ke webhook:', error.message);
+                    await sock.sendMessage(chatId, { text: 'Maaf, ada sedikit kendala saat memproses permintaan meeting Anda.' });
+                    pendingMeetings.delete(requestId);
+                }
+
+            } else if (tool_choice === 'general_conversation') {
+                
+                await sock.sendMessage(chatId, { text: 'Tentu, saya akan proses permintaan Anda. Mohon tunggu sebentar...' });
+
+            } else { 
+                await sock.sendMessage(chatId, { text: 'Maaf, saya tidak mengerti permintaan Anda. Bisa coba dengan kalimat lain?' });
             }
-        } else {
-            console.log('Pesan tidak dikenali atau sudah direspon:', message);
         }
     });
 
@@ -187,88 +199,45 @@ app.post('/receive-meeting-link', async (req, res) => {
 
         console.log(`Link Meeting: ${link_meeting}, Chat ID: ${chatId}`);
 
-        if (!link_meeting) {
-            return res.status(400).json({ 
-                success: false, 
-                message: 'link_meeting is required' 
-            });
-        }
-
-        if (!chatId) {
-            return res.status(404).json({ 
-                success: false, 
-                message: 'No active chatId found' 
-            });
+        if (!link_meeting || !chatId) {
+            return res.status(400).json({ success: false, message: 'link_meeting and chatId are required' });
         }
 
         const pendingMeeting = Array.from(pendingMeetings.values()).find(meeting => meeting.chatId === chatId);
         if (pendingMeeting) {
-            const targetNumbersDolanan = pendingMeeting.targetNumbersDolanan || [];
-            const targetNumbersCarakan = pendingMeeting.targetNumbersCarakan || [];
-            const targetNumbersDKI = pendingMeeting.targetNumbersDKI || [];
-            const targetNumbersAIDriven = pendingMeeting.targetNumbersAIDriven || [];
-            
+            const targetNumbers = pendingMeeting.targetNumbers || [];
             const sock = global.sock;
-            await sock.sendMessage(chatId, { 
-                text: `Hi Baboe sudah buatkan ruang Meeting, berikut ini linknya : ${link_meeting}` 
-            });
+            const messageText = `Hi Baboe sudah buatkan ruang Meeting, berikut ini linknya : ${link_meeting}`;
 
-            async function sendWhatsAppMessageToMultiple(targetNumbers, text) {
-                for (const number of targetNumbers) {
-                    try {
-                        console.log(`Mengirim pesan ke ${number}`);
-                        const jidd = `${number}@s.whatsapp.net`;
-                        await sock.presenceSubscribe(jidd);
-                        await delay(500);
-                        await sock.sendPresenceUpdate('composing', jidd);
-                        await delay(2000);
-                        await sock.sendPresenceUpdate('paused', jidd);
-                        const mess = await sock.sendMessage(jidd, { text: text });
-                        console.log(mess.key);
-                    } catch (error) {
-                        console.error(`Error mengirim pesan ke ${number}:`, error);
-                    }
+            await sock.sendMessage(chatId, { text: messageText });
+
+            for (const number of targetNumbers) {
+                if (`${number}@s.whatsapp.net` === chatId) continue;
+                
+                try {
+                    const jidd = `${number}@s.whatsapp.net`;
+                    await sock.presenceSubscribe(jidd);
+                    await delay(500);
+                    await sock.sendPresenceUpdate('composing', jidd);
+                    await delay(1000);
+                    await sock.sendPresenceUpdate('paused', jidd);
+                    await sock.sendMessage(jidd, { text: messageText });
+                    console.log(`Pesan terkirim ke ${number}`);
+                } catch (error) {
+                    console.error(`Error mengirim pesan ke ${number}:`, error);
                 }
             }
-            
-            if (targetNumbersDolanan.length > 0) {
-                await sendWhatsAppMessageToMultiple(targetNumbersDolanan, `Hi Baboe sudah buatkan ruang Meeting, berikut ini linknya : ${link_meeting}`);
-            }
-            if (targetNumbersCarakan.length > 0) {
-                await sendWhatsAppMessageToMultiple(targetNumbersCarakan, `Hi Baboe sudah buatkan ruang Meeting, berikut ini linknya : ${link_meeting}`);
-            }
-            if (targetNumbersDKI.length > 0) {
-                await sendWhatsAppMessageToMultiple(targetNumbersDKI, `Hi Baboe sudah buatkan ruang Meeting, berikut ini linknya : ${link_meeting}`);
-            }
-            if (targetNumbersAIDriven.length > 0) {
-                await sendWhatsAppMessageToMultiple(targetNumbersAIDriven, `Hi Baboe sudah buatkan ruang Meeting, berikut ini linknya : ${link_meeting}`);
-            }
-            console.log(pendingMeeting,"sebelum di hapus")
-            const keys = Array.from(pendingMeetings.keys());
-            for (const key of keys) {
-                if (key === pendingMeeting.requestId) {
-                    pendingMeetings.delete(key);
-                    break; // Exit the loop once the entry is deleted
-                }
-            }
-            console.log(pendingMeeting,"sesudah")
 
-            res.json({ 
-                success: true, 
-                message: 'Meeting link sent successfully' 
-            });
+            pendingMeetings.delete(pendingMeeting.requestId);
+            console.log(`Meeting request ${pendingMeeting.requestId} selesai dan dihapus.`);
+
+            res.json({ success: true, message: 'Meeting link sent successfully' });
         } else {
-            res.status(404).json({ 
-                success: false, 
-                message: 'No pending meeting found for this chatId' 
-            });
+            res.status(404).json({ success: false, message: 'No pending meeting found for this chatId' });
         }
     } catch (error) {
         console.error('Error handling meeting link:', error);
-        res.status(500).json({ 
-            success: false, 
-            message: 'Internal server error' 
-        });
+        res.status(500).json({ success: false, message: 'Internal server error' });
     }
 });
 
@@ -292,23 +261,9 @@ app.post('/restart-whatsapp', async (req, res) => {
             message: 'Failed to restart WhatsApp connection'
         });
     }
-    
-    app.post('/sendwa', async (req, res) => {
-        const { GSM, link_meeting } = req.body;
-        if (!GSM || !link_meeting) {
-            return res.status(400).json({ success: false, message: 'GSM and link_meeting are required' });
-        }
-
-        try {
-            const result = await sendWhatsAppMessage(GSM, `Hi Baboe sudah buatkan ruang Meeting, Topik Meeting "isi topik", berikut ini linknya : ${link_meeting}`);
-            res.json({ success: true, result });
-        } catch (error) {
-            res.status(500).json({ success: false, message: 'Failed to send message' });
-        }
-    });
 });
 
 app.listen(PORT, () => {
-    console.log(`App listening at http://localhost:${PORT}`);
+    console.log(`Aplikasi berjalan di http://localhost:${PORT}`);
     startWhatsApp(); 
 });
