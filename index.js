@@ -20,10 +20,6 @@ const meetingGroups = {
         name: 'Tim Carakan',
         apiUrl: ' '
     },
-    pt_dki: {
-        name: 'Tim Core PT DKI',
-        apiUrl: ' '
-    },
     ai_driven: {
         name: 'Grup AI Driven',
         apiUrl: ' '
